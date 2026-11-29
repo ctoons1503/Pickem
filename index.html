@@ -132,6 +132,40 @@ h1 span{color:var(--gold);text-shadow:0 0 24px rgba(255,210,63,.45)}
 .wpt{flex:1;display:flex;height:8px;border-radius:99px;overflow:hidden;background:#222c58}.wpt i{display:block;height:100%;transition:width .8s}
 .line{margin-top:10px;font-size:12px;color:var(--mute)}.line b{color:var(--ink)}
 .game.redzone{border-color:#ff3b3b;box-shadow:0 0 0 1px rgba(255,59,59,.4),0 12px 34px -12px rgba(255,59,59,.7)}
+/* path focus page */
+#v-path{display:none}
+body.focus .hero,body.focus .tabs,body.focus .view,body.focus .foot{display:none!important}
+body.focus #v-path{display:block;animation:in .35s ease}
+.ph{border-radius:26px;padding:22px 18px;margin-bottom:14px;background:linear-gradient(135deg,#ff7ad9 0%,#b28dff 55%,#4dd2ff 100%);color:#140a24;position:relative;overflow:hidden}
+.ph.dead{background:linear-gradient(135deg,#3a3f5c,#1c2140);color:var(--ink)}
+.ph.won{background:linear-gradient(135deg,#ffd23f,#c6ff3d);color:#1a1400}
+.ph h1{font-size:clamp(28px,8vw,40px);margin:4px 0 6px}
+.ph .k{font-weight:800;font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.8}
+.ph .st{font-weight:800;font-size:16px}
+.ph .meter{display:flex;gap:6px;margin-top:12px}
+.ph .meter i{flex:1;height:10px;border-radius:99px;background:rgba(0,0,0,.18)}
+.ph .meter i.ok{background:#1aa86b}.ph .meter i.go{background:#fff;animation:blink 1.2s infinite}.ph .meter i.bad{background:#e0314b}
+.need{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:12px 14px;margin-bottom:10px}
+.need.ok{border-color:rgba(47,227,154,.7);background:linear-gradient(90deg,rgba(47,227,154,.16),var(--card) 70%)}
+.need.go{border-color:rgba(77,210,255,.7)}
+.need.bad{border-color:rgba(255,93,108,.7);background:linear-gradient(90deg,rgba(255,93,108,.16),var(--card) 70%)}
+.need .chip{width:52px;height:52px;font-size:14px}
+.need b{font-size:17px;font-weight:800;display:block}
+.need small{color:var(--mute);font-size:12px;font-weight:600}
+.need .sc2{text-align:right;font-family:'Bungee';font-size:20px}
+.need .pill{display:inline-block;margin-top:4px;font-family:'Outfit';font-size:11px;font-weight:800;padding:3px 8px;border-radius:99px;letter-spacing:.04em}
+.pill.ok{background:var(--win);color:#032}.pill.go{background:var(--sky);color:#012}.pill.bad{background:var(--loss);color:#fff}.pill.wait{background:#2b3769;color:#c9d2ff}.pill.lose{background:#ff9aa6;color:#300}
+.fork{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px;margin-bottom:10px}
+.fork h3,.mnf h3{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin-bottom:10px}
+.fork .opt{display:flex;gap:10px;align-items:center;padding:10px;border-radius:14px;background:var(--bg2);margin-top:8px;font-size:14px}
+.fork .opt.on{outline:2px solid var(--lime)}
+.fork .opt .chip{width:38px;height:38px;font-size:11px}
+.mnf{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px;margin-bottom:10px}
+.mnf .big{font-family:'Bungee';font-size:30px}
+.mnf .rng{display:flex;gap:4px;margin-top:10px;flex-wrap:wrap}
+.mnf .rng span{font-size:11px;font-weight:800;padding:4px 6px;border-radius:8px;background:var(--bg2);color:var(--mute)}
+.mnf .rng span.y{background:rgba(198,255,61,.25);color:var(--lime)}.mnf .rng span.s{background:rgba(255,210,63,.2);color:var(--gold)}.mnf .rng span.now{outline:2px solid #fff}
+.backlink{display:block;text-align:center;margin:16px auto;color:var(--mute);font-size:13px;font-weight:700}
 /* difference makers */
 .dm{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .dmc{background:linear-gradient(160deg,rgba(255,77,125,.22),var(--card) 70%);border:1px solid rgba(255,77,125,.55);border-radius:var(--r);padding:10px 8px;text-align:center;animation:glow 2.4s infinite}
@@ -240,6 +274,7 @@ th:first-child{z-index:4}
   </section>
   <section class="view" id="v-grid"></section>
   <section class="view" id="v-fun"></section>
+  <section id="v-path"></section>
 
   <div class="foot">
     <span class="sync" id="sync"><i></i> Connecting…</span><br>
@@ -394,6 +429,7 @@ function renderBoard(C){
     h+=`</div>`;
     if(C.showdown.length)h+=`<div class="banner info" style="margin-top:10px"><span class="big">⚔️</span><div>Leaders split on: <b>${C.showdown.map(id=>G[id].away+'@'+G[id].home).join(', ')}</b></div></div>`;
   }
+  h+=`<a href="#piggy" style="display:block;text-align:center;margin:4px 0 12px;padding:12px;border-radius:16px;background:linear-gradient(90deg,#ff7ad9,#b28dff);color:#140a24;font-weight:900">🐷 Piggy's path to victory →</a>`;
   h+=`<div class="sec"><h2>Leaderboard</h2><span>${C.live?'Live projections on':'Tap a name for picks'}</span></div>`;
   C.rows.forEach(r=>{
     const pips=GAMES.map(g=>{const w=winnerOf(g.id);if(w)return`<i class="pip ${w===r.picks[g.id]?'w':'l'}"></i>`;const ld=leaderOf(g.id);if(ld)return`<i class="pip ${ld===r.picks[g.id]?'lv':'lvl'}"></i>`;return'<i class="pip"></i>'}).join('');
@@ -517,7 +553,7 @@ function tickNext(){const now=Date.now();const up=GAMES.filter(g=>stateOf(g.id)=
   const g=up[0];let s=Math.max(0,Math.floor((new Date(g.ko)-now)/1000));const d=Math.floor(s/86400);s%=86400;const hh=Math.floor(s/3600);s%=3600;const mm=Math.floor(s/60);s%=60;
   el.innerHTML=`⏱️ <span>Next up: <b>${g.away} @ ${g.home}</b> in <b>${d?d+'d ':''}${String(hh).padStart(2,'0')}:${String(mm).padStart(2,'0')}:${String(s).padStart(2,'0')}</b></span>`}
 
-function renderAll(){const C=compute();renderHero(C);renderBoard(C);renderGames(C);renderGrid();renderFun(C);tickNext();
+function renderAll(){const C=compute();try{renderPath()}catch(e){console.error(e)}renderHero(C);renderBoard(C);renderGames(C);renderGrid();renderFun(C);tickNext();
   const finals=new Set(GAMES.filter(g=>stateOf(g.id)==='final').map(g=>g.id));
   const sc={};GAMES.forEach(g=>{const r=R(g.id);sc[g.id]=[num(r.as),num(r.hs),leaderOf(g.id)]});
   if(prevScores){GAMES.forEach(g=>{const [a,hh,ld]=sc[g.id],[pa,ph,pl]=prevScores[g.id];
@@ -529,6 +565,44 @@ function renderAll(){const C=compute();renderHero(C);renderBoard(C);renderGames(
   prevScores=sc;
   if(prevFinal){const fresh=[...finals].filter(x=>!prevFinal.has(x));if(fresh.length){confetti();const g=G[fresh[0]];toast(`🏈 FINAL: ${winnerOf(g.id)==='TIE'?'Tie game!':TEAMS[winnerOf(g.id)][0]+' win!'}`)}}
   prevFinal=finals}
+
+/* ---- Path-to-victory focus page (#piggy) ---- */
+const PATH={who:'Piggy',hash:'piggy',
+  must:[{g:'g8',t:'HOU'},{g:'g12',t:'NE'},{g:'g14',t:'SEA'},{g:'g15',t:'LV'},{g:'g16',t:'CAR'}],
+  fork:{g:'g13',opts:{WAS:{lo:35,hi:42,split:[34,43],with:'AA, Patty & Vic',wins:12},ARI:{lo:39,hi:42,split:[38],with:'AA, JM, Patty, Ivan & Vic',wins:11}}}};
+function needState(g,t){const st=stateOf(g),w=winnerOf(g),ld=leaderOf(g);
+  if(st==='final')return w===t?'ok':(w==='TIE'?'bad':'bad');if(st==='live')return ld===t?'go':ld?'lose':'go';if(st==='kicked')return 'go';return 'wait'}
+function renderPath(){const el=document.getElementById('v-path');if(!el)return;const P=PATH;
+  const items=P.must.map(m=>({...m,s:needState(m.g,m.t)}));
+  const fg=P.fork.g,fw=winnerOf(fg),fl=leaderOf(fg);
+  const dead=items.some(i=>i.s==='bad')||(fw==='TIE');
+  const mnfDone=stateOf(TBG)==='final';const opt=fw?P.fork.opts[fw]:null;
+  const tot=num(R(TBG).as)+num(R(TBG).hs);
+  let mnfDead=false,won=false;
+  if(mnfDone&&!dead&&opt){mnfDead=!(tot>=opt.lo&&tot<=opt.hi)&&!opt.split.includes(tot);won=!mnfDead}
+  const isDead=dead||mnfDead;
+  const okN=items.filter(i=>i.s==='ok').length+(fw?1:0);
+  let h=`<div class="ph ${isDead?'dead':won?'won':''}"><div class="k">🐷 Path to victory · Week 12</div><h1>${isDead?'Path closed 💀':won?'PIGGY WINS! 🏆':'Still alive 🔥'}</h1>
+    <div class="st">${isDead?'One of the must-wins didn\'t go her way.':won?'Every domino fell.':`${okN} of ${P.must.length+1} boxes checked · ${items.filter(i=>i.s==='go').length} trending her way`}</div>
+    <div class="meter">${items.map(i=>`<i class="${i.s==='ok'?'ok':i.s==='bad'?'bad':i.s==='go'?'go':''}"></i>`).join('')}<i class="${fw?'ok':fl?'go':''}"></i><i class="${won?'ok':mnfDead?'bad':''}"></i></div></div>`;
+  h+=`<div class="sec"><h2>Must win — all of these</h2><span>${P.must.length} games</span></div>`;
+  items.forEach(i=>{const g=G[i.g],o=i.t===g.away?g.home:g.away,r=R(i.g),st=stateOf(i.g);
+    const sc=(st==='live'||st==='final')?`${num(i.t===g.away?r.as:r.hs)}–${num(i.t===g.away?r.hs:r.as)}`:'';
+    const pill={ok:'✅ WON',bad:'❌ LOST',go:st==='live'?'📈 '+(leaderOf(i.g)?'WINNING':'TIED')+' · '+esc(r.clock||'Live'):'⏳ Kicked off',lose:'😬 LOSING · '+esc(r.clock||'Live'),wait:'⏳ '+fmtKo(g)}[i.s];
+    h+=`<div class="need ${i.s==='lose'?'bad':i.s}">${chip(i.t)}<div><b>${TEAMS[i.t][1]} ${TEAMS[i.t][0]}</b><small>${i.t===g.away?'at':'vs'} ${TEAMS[o][0]}${g.tag?' · '+esc(g.tag):''}</small><br><span class="pill ${i.s==='lose'?'lose':i.s}">${pill}</span></div><div class="sc2">${sc}</div></div>`});
+  const g13=G[fg],r13=R(fg),st13=stateOf(fg);
+  h+=`<div class="fork"><h3>Either works — sets the tiebreaker target</h3><div style="font-size:13px;color:var(--mute)">${g13.away} @ ${g13.home} · ${st13==='pre'?fmtKo(g13):st13==='final'?'Final '+num(r13.as)+'–'+num(r13.hs):'Live '+num(r13.as)+'–'+num(r13.hs)+' · '+esc(r13.clock||'')}</div>`;
+  for(const t in P.fork.opts){const o=P.fork.opts[t];const on=fw===t||(!fw&&fl===t);
+    h+=`<div class="opt ${on?'on':''}">${chip(t)}<div><b>${TEAMS[t][0]} win</b> → ${o.wins} wins, tied with ${o.with}<br><small style="color:var(--mute)">Needs MNF total <b style="color:var(--lime)">${o.lo}–${o.hi}</b>${o.split.length?' · split at '+o.split.join(' or '):''}</small></div></div>`}
+  h+=`</div>`;
+  const tg=G[TBG],rt=R(TBG),stt=stateOf(TBG);const o=opt||P.fork.opts[fl]||null;
+  const lo=Math.min(...Object.values(P.fork.opts).map(x=>x.lo))-6,hi=Math.max(...Object.values(P.fork.opts).map(x=>x.hi))+4;
+  let cells='';for(let T=lo;T<=hi;T++){const yes=o?(T>=o.lo&&T<=o.hi):Object.values(P.fork.opts).some(x=>T>=x.lo&&T<=x.hi);const sp=o?o.split.includes(T):false;cells+=`<span class="${yes?'y':sp?'s':''} ${stt!=='pre'&&T===tot?'now':''}">${T}</span>`}
+  h+=`<div class="mnf"><h3>🎯 Monday night tiebreaker · ${tg.away} @ ${tg.home}</h3><div class="big">${stt==='pre'?'—':tot+' pts'}</div><small style="color:var(--mute)">${stt==='pre'?'Kicks off '+fmtKo(tg)+' · Piggy guessed 42':stt==='final'?'Final total':'Live total so far · '+esc(rt.clock||'')}</small><div class="rng">${cells}</div></div>`;
+  h+=`<a class="backlink" href="#">← Back to the full board</a>`;
+  el.innerHTML=h}
+function applyHash(){const on=location.hash==='#'+PATH.hash;document.body.classList.toggle('focus',on);if(on){renderPath();window.scrollTo(0,0)}}
+window.addEventListener('hashchange',applyHash);
 
 /* tabs */
 document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===t));document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+t.dataset.v))});
@@ -575,7 +649,7 @@ function espnTick(){if(!espnOk)return;const s=Math.round((Date.now()-espnOk)/100
 
 /* boot */
 try{const s=localStorage.getItem(LSK);if(s)LOCAL=JSON.parse(s)||{}}catch(e){}
-renderAll();setInterval(()=>{tickNext();espnTick()},1000);pollEspn();
+renderAll();applyHash();setInterval(()=>{tickNext();espnTick()},1000);pollEspn();
 setInterval(()=>{if(!document.body.classList.contains('commish'))renderAll()},60000);
 (async()=>{
   let api=null;try{api=window.claude&&await window.claude.use('db')}catch(e){}
