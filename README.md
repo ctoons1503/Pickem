@@ -1,3 +1,3 @@
 # Pick'em HQ
 
-Live Week 11 NFL pick'em dashboard. Live scores from ESPN.
+Live weekly NFL pick'em dashboard (currently Week 13). Last week: [week12.html](week12.html). Live scores from ESPN.
