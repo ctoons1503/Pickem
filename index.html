@@ -248,14 +248,14 @@ th:first-child{z-index:4}
 <canvas id="confetti"></canvas>
 <div class="wrap">
   <header class="hero">
-    <div class="pot"><b id="potAmt">$20</b><small>Winner takes all</small></div>
+    <div class="pot"><b>$360</b><small>Winner takes all</small></div>
     <div class="kicker"><i class="dot"></i> Live Pick'em</div>
-    <h1>WEEK <span>13</span><br>DECEMBER DRIVE</h1>
-    <div class="sub" id="heroSub">14 games · $20 buy-in 🏈</div>
+    <h1>WEEK <span>13</span><br>DECEMBER DASH</h1>
+    <div class="sub">20 players · 14 games · last week: 👑 Patty (13 wins)</div>
     <div class="stats">
       <div class="stat"><b id="sFinal">0/14</b><small>Games final</small></div>
       <div class="stat"><b id="sLive">0</b><small>Live now</small></div>
-      <div class="stat"><b id="sAlive">1</b><small>Still alive</small></div>
+      <div class="stat"><b id="sAlive">20</b><small>Still alive</small></div>
     </div>
     <div class="next" id="next"></div>
   </header>
@@ -306,26 +306,45 @@ SEA:['Seahawks','Seattle','#002244','#69BE28'],NE:['Patriots','New England','#00
 CLE:['Browns','Cleveland','#311D00','#FF3C00'],ATL:['Falcons','Atlanta','#A71930','#000000']};
 const GAMES=[
 {id:'g1',away:'KC',home:'LAR',ko:'2026-12-03T17:15:00-08:00',tv:'Prime Video',tag:'TNF'},
-{id:'g2',away:'DET',home:'ATL',ko:'2026-12-06T10:00:00-08:00',tv:'CBS'},
-{id:'g3',away:'JAX',home:'CHI',ko:'2026-12-06T10:00:00-08:00',tv:'Local TV'},
-{id:'g4',away:'CIN',home:'CLE',ko:'2026-12-06T10:00:00-08:00',tv:'Local TV'},
-{id:'g5',away:'WAS',home:'TEN',ko:'2026-12-06T10:00:00-08:00',tv:'CBS'},
+{id:'g2',away:'DET',home:'ATL',ko:'2026-12-06T10:00:00-08:00',tv:'FOX'},
+{id:'g3',away:'JAX',home:'CHI',ko:'2026-12-06T10:00:00-08:00',tv:'CBS'},
+{id:'g4',away:'CIN',home:'CLE',ko:'2026-12-06T10:00:00-08:00',tv:'CBS'},
+{id:'g5',away:'WAS',home:'TEN',ko:'2026-12-06T10:00:00-08:00',tv:'FOX'},
 {id:'g6',away:'GB',home:'NO',ko:'2026-12-06T10:00:00-08:00',tv:'FOX'},
-{id:'g7',away:'SF',home:'NYG',ko:'2026-12-06T10:00:00-08:00',tv:'Local TV'},
+{id:'g7',away:'SF',home:'NYG',ko:'2026-12-06T10:00:00-08:00',tv:'FOX'},
 {id:'g8',away:'LAC',home:'TB',ko:'2026-12-06T10:00:00-08:00',tv:'CBS'},
-{id:'g9',away:'MIA',home:'DEN',ko:'2026-12-06T13:05:00-08:00',tv:'FOX'},
-{id:'g10',away:'PHI',home:'ARI',ko:'2026-12-06T13:05:00-08:00',tv:'FOX'},
-{id:'g11',away:'CAR',home:'MIN',ko:'2026-12-06T13:25:00-08:00',tv:'CBS'},
-{id:'g12',away:'BUF',home:'NE',ko:'2026-12-06T13:25:00-08:00',tv:'CBS'},
+{id:'g9',away:'MIA',home:'DEN',ko:'2026-12-06T13:05:00-08:00',tv:'CBS'},
+{id:'g10',away:'PHI',home:'ARI',ko:'2026-12-06T13:05:00-08:00',tv:'CBS'},
+{id:'g11',away:'BUF',home:'NE',ko:'2026-12-06T13:25:00-08:00',tv:'FOX'},
+{id:'g12',away:'CAR',home:'MIN',ko:'2026-12-06T13:25:00-08:00',tv:'FOX'},
 {id:'g13',away:'HOU',home:'PIT',ko:'2026-12-06T17:20:00-08:00',tv:'NBC',tag:'SNF'},
-{id:'g14',away:'DAL',home:'SEA',ko:'2026-12-07T17:15:00-08:00',tv:'ESPN/ABC',tag:'MNF · Tiebreaker'}];
-// Sheet order = paper sheet order. Add each player as: Name|14 picks in sheet order|MNF total guess
-const SHEET=GAMES.map(g=>g.id);
-const RAW=`ctoons1503|LAR DET CHI CIN WAS GB SF TB DEN PHI MIN BUF PIT SEA|52`;
+{id:'g14',away:'DAL',home:'SEA',ko:'2026-12-07T17:15:00-08:00',tv:'ESPN',tag:'MNF · Tiebreaker'}];
+const SHEET=['g1','g2','g3','g4','g5','g6','g7','g8','g9','g10','g12','g11','g13','g14'];
+const STATIC_ODDS={g1:'KC -2.5',g2:'DET -5.5',g3:'CHI -3',g4:'CIN -7',g5:'WAS -4.5',g6:'GB -6',g7:'SF -6.5',g8:'TB -6.5',g9:'DEN -16.5',g10:'PHI -4.5',g11:'BUF -9.5',g12:'MIN -7',g13:'HOU -2.5',g14:'SEA -6.5'};
+const RAW=`Nick|KC DET CHI CIN WAS GB SF TB DEN PHI MIN BUF PIT DAL|50
+AM|LAR DET JAX CIN TEN GB NYG LAC DEN ARI CAR BUF HOU DAL|52
+Mom|LAR DET CHI CLE WAS NO SF LAC DEN PHI MIN BUF PIT DAL|53
+Frank|KC DET CHI CLE WAS GB NYG TB DEN PHI CAR BUF PIT DAL|48
+T|LAR ATL CHI CIN TEN GB NYG TB DEN PHI MIN BUF HOU DAL|36
+JM|KC ATL JAX CIN TEN NO SF LAC DEN PHI CAR BUF HOU SEA|44
+Darin|LAR DET CHI CIN WAS GB SF TB DEN PHI MIN BUF PIT SEA|46
+Mark|LAR DET CHI CIN WAS GB SF TB DEN PHI MIN BUF PIT SEA|52
+Mario|KC ATL CHI CIN WAS GB SF LAC DEN PHI MIN BUF HOU SEA|55
+Piggy|LAR DET CHI CIN WAS GB SF TB DEN PHI MIN BUF PIT SEA|52
+Mal|KC DET CHI CIN WAS GB NYG TB DEN PHI MIN BUF PIT SEA|42
+HK|KC DET CHI CIN WAS GB NYG TB DEN ARI MIN BUF PIT DAL|57
+Mike|KC DET CHI CIN WAS GB SF TB DEN PHI MIN BUF HOU SEA|42
+Primo|KC DET CHI CIN WAS GB SF TB DEN PHI MIN BUF PIT SEA|38
+Cece|KC DET JAX CIN TEN GB SF LAC DEN ARI CAR NE HOU DAL|46
+Adam|LAR DET CHI CLE WAS NO SF TB MIA PHI CAR NE HOU DAL|46
+Alex|KC DET CHI CIN WAS GB SF TB DEN ARI MIN BUF PIT DAL|52
+GottaB|KC DET CHI CIN WAS GB SF TB DEN PHI MIN BUF HOU SEA|51
+Vic|KC DET CHI CIN WAS GB SF LAC DEN PHI MIN BUF HOU SEA|32
+Susie|KC DET CHI CIN WAS GB SF LAC DEN PHI CAR BUF PIT SEA|47`;
 const PAL=['#c6ff3d','#4dd2ff','#ff4d7d','#ffd23f','#b28dff','#2fe39a','#ff9f43','#7cf3ff','#ff7ad9','#a0ff9e'];
 const PLAYERS=RAW.trim().split('\n').map((l,i)=>{const[name,p,tb]=l.split('|');const a=p.split(' ');const picks={};SHEET.forEach((g,j)=>picks[g]=a[j]);return{name,picks,tb:+tb,color:PAL[i%PAL.length]}});
 const G=Object.fromEntries(GAMES.map(g=>[g.id,g]));
-const POT=20*PLAYERS.length,NP=PLAYERS.length,NG=GAMES.length,TBG=GAMES[GAMES.length-1].id,COLL='w13games',LSK='pickem13';
+const POT=360,NP=PLAYERS.length,NG=GAMES.length,TBG=GAMES[GAMES.length-1].id,COLL='w13games',LSK='pickem13';
 
 let RESULTS={}; let ESPN={}, ODDS={}, LOCAL={}; let espnOk=0, espnFails=0; let db=null; let prevScores=null; let SIM={}; let prevFinal=null; let editing={};
 const $=s=>document.querySelector(s);
@@ -407,6 +426,7 @@ function renderBoard(C){
     h+=`</div>`;
     if(C.showdown.length)h+=`<div class="banner info" style="margin-top:10px"><span class="big">⚔️</span><div>Leaders split on: <b>${C.showdown.map(id=>G[id].away+'@'+G[id].home).join(', ')}</b></div></div>`;
   }
+  h+=`<a href="#path-Piggy" style="display:block;text-align:center;margin:4px 0 12px;padding:12px;border-radius:16px;background:linear-gradient(90deg,#ff7ad9,#b28dff);color:#140a24;font-weight:900">🐷 Piggy's path to victory →</a>`;
   h+=`<div class="sec"><h2>Leaderboard</h2><span>${C.live?'Live projections on':'Tap a name for picks'}</span></div>`;
   C.rows.forEach(r=>{
     const pips=GAMES.map(g=>{const w=winnerOf(g.id);if(w)return`<i class="pip ${w===r.picks[g.id]?'w':'l'}"></i>`;const ld=leaderOf(g.id);if(ld)return`<i class="pip ${ld===r.picks[g.id]?'lv':'lvl'}"></i>`;return'<i class="pip"></i>'}).join('');
@@ -513,7 +533,7 @@ function renderFun(C){
 }
 
 function openPlayer(name){const p=PLAYERS.find(x=>x.name===name);if(!p)return;const C=compute();const r=C.rows.find(x=>x.name===name);
-  let h=`<div class="hd"><div class="av" style="background:${p.color}">${initials(p.name)}</div><div><h3>${esc(p.name)}</h3><small style="color:var(--mute)">${r.w}–${r.l} · max ${r.max} · TB ${p.tb}</small></div><button class="x" id="mx">✕</button></div>`;
+  let h=`<div class="hd"><div class="av" style="background:${p.color}">${initials(p.name)}</div><div><h3>${esc(p.name)}</h3><small style="color:var(--mute)">${r.w}–${r.l} · max ${r.max} · TB ${p.tb}</small></div><button class="x" id="mx">✕</button></div><a href="#path-${slug(p.name)}" onclick="closeModal()" style="display:block;text-align:center;margin:0 0 12px;padding:10px;border-radius:14px;background:var(--card2);color:var(--lime);font-weight:800">🔮 ${esc(p.name)}'s path to victory →</a>`;
   GAMES.forEach(g=>{const t=p.picks[g.id],o=t===g.away?g.home:g.away,w=winnerOf(g.id),ld=leaderOf(g.id);
     const res=w?(w===t?'<span style="color:var(--win)">✅ HIT</span>':'<span style="color:var(--loss)">❌ MISS</span>'):ld?(ld===t?'<span style="color:var(--sky)">📈 Winning</span>':'<span style="color:#ff9aa6">😬 Losing</span>'):`<span style="color:var(--mute)">${fmtKo(g)}</span>`;
     h+=`<div class="pk">${chip(t)}<div><b>${TEAMS[t][0]}</b><div class="vs">over ${TEAMS[o][0]}</div></div><div class="res">${res}</div></div>`});
@@ -530,7 +550,7 @@ function tickNext(){const now=Date.now();const up=GAMES.filter(g=>stateOf(g.id)=
   const g=up[0];let s=Math.max(0,Math.floor((new Date(g.ko)-now)/1000));const d=Math.floor(s/86400);s%=86400;const hh=Math.floor(s/3600);s%=3600;const mm=Math.floor(s/60);s%=60;
   el.innerHTML=`⏱️ <span>Next up: <b>${g.away} @ ${g.home}</b> in <b>${d?d+'d ':''}${String(hh).padStart(2,'0')}:${String(mm).padStart(2,'0')}:${String(s).padStart(2,'0')}</b></span>`}
 
-function renderAll(){const C=compute();try{renderPath()}catch(e){console.error(e)}renderHero(C);renderBoard(C);renderGames(C);renderGrid();renderFun(C);tickNext();
+function renderAll(){const C=compute();try{if(document.body.classList.contains('focus'))renderPath()}catch(e){console.error(e)}renderHero(C);renderBoard(C);renderGames(C);renderGrid();renderFun(C);tickNext();
   const finals=new Set(GAMES.filter(g=>stateOf(g.id)==='final').map(g=>g.id));
   const sc={};GAMES.forEach(g=>{const r=R(g.id);sc[g.id]=[num(r.as),num(r.hs),leaderOf(g.id)]});
   if(prevScores){GAMES.forEach(g=>{const [a,hh,ld]=sc[g.id],[pa,ph,pl]=prevScores[g.id];
@@ -543,9 +563,63 @@ function renderAll(){const C=compute();try{renderPath()}catch(e){console.error(e
   if(prevFinal){const fresh=[...finals].filter(x=>!prevFinal.has(x));if(fresh.length){confetti();const g=G[fresh[0]];toast(`🏈 FINAL: ${winnerOf(g.id)==='TIE'?'Tie game!':TEAMS[winnerOf(g.id)][0]+' win!'}`)}}
   prevFinal=finals}
 
-/* Week 12 path-to-victory page lives in week12.html */
-function renderPath(){}
-function applyHash(){}
+/* ---- Path-to-victory focus page (#path-<name>), computed automatically ---- */
+const slug=n=>n.replace(/[^A-Za-z0-9]+/g,'-').replace(/^-|-$/g,'');
+let PATHCACHE={key:'',name:'',res:null};
+function computePath(name){
+  const me=PLAYERS.findIndex(p=>p.name===name);if(me<0)return null;
+  const und=GAMES.filter(g=>stateOf(g.id)!=='final').map(g=>g.id);
+  const key=name+'|'+GAMES.map(g=>g.id+':'+(winnerOf(g.id)||'')).join(',');
+  if(PATHCACHE.key===key)return PATHCACHE.res;
+  const base=PLAYERS.map(p=>GAMES.filter(g=>{const w=winnerOf(g.id);return w&&w===p.picks[g.id]}).length);
+  const ph=und.map(pHome);const pk=PLAYERS.map(p=>und.map(id=>p.picks[id]===G[id].home));
+  const mnfDone=stateOf(TBG)==='final';const tot=mnfDone?num(R(TBG).as)+num(R(TBG).hs):null;
+  const N=1<<und.length;let alive=0,prob=0;const hit=und.map(()=>0),hitP=und.map(()=>0);const tWin=new Set(),tSplit=new Set();
+  const outright=[];
+  for(let m=0;m<N;m++){let pr=1;const hw=[];for(let i=0;i<und.length;i++){const h=(m>>i)&1;hw.push(!!h);pr*=h?ph[i]:1-ph[i]}
+    let best=-1,top=[];for(let k=0;k<PLAYERS.length;k++){let w=base[k];for(let i=0;i<und.length;i++)if(pk[k][i]===hw[i])w++;if(w>best){best=w;top=[k]}else if(w===best)top.push(k)}
+    if(!top.includes(me))continue;
+    let share=0;const Ts=mnfDone?[tot]:Array.from({length:91},(_,i)=>i+10);let any=false;
+    for(const T of Ts){if(top.length===1){any=true;share+=1;tWin.add(T);continue}const d=top.map(k=>Math.abs(PLAYERS[k].tb-T));const md=Math.min(...d);if(Math.abs(PLAYERS[me].tb-T)===md){const c=d.filter(x=>x===md).length;any=true;share+=1/c;(c===1?tWin:tSplit).add(T)}}
+    if(!any)continue;share/=Ts.length;alive++;prob+=pr*share;
+    for(let i=0;i<und.length;i++)if(pk[me][i]===hw[i]){hit[i]++;hitP[i]+=pr*share}}
+  const res={name,und,alive,total:N,prob,games:und.map((id,i)=>({id,t:PLAYERS[me].picks[id],must:alive>0&&hit[i]===alive,share:prob>0?hitP[i]/prob:0})),
+    tWin:[...tWin].sort((a,b)=>a-b),tSplit:[...tSplit].filter(t=>!tWin.has(t)).sort((a,b)=>a-b),wins:base[me],tb:PLAYERS[me].tb};
+  PATHCACHE={key,name,res};return res}
+function needState(g,t){const st=stateOf(g),w=winnerOf(g),ld=leaderOf(g);
+  if(st==='final')return w===t?'ok':'bad';if(st==='live')return ld===t?'go':ld?'lose':'go';if(st==='kicked')return 'go';return 'wait'}
+function ranges(arr){const out=[];let s=null,p=null;for(const t of arr){if(s===null){s=p=t}else if(t===p+1)p=t;else{out.push(s===p?''+s:s+'–'+p);s=p=t}}if(s!==null)out.push(s===p?''+s:s+'–'+p);return out.join(', ')}
+function gameCard(id,t,extra){const g=G[id],o=t===g.away?g.home:g.away,r=R(id),st=stateOf(id),s=needState(id,t);
+  const sc=(st==='live'||st==='final')?`${num(t===g.away?r.as:r.hs)}–${num(t===g.away?r.hs:r.as)}`:'';
+  const pill={ok:'✅ WON',bad:'❌ LOST',go:st==='live'?'📈 '+(leaderOf(id)?'WINNING':'TIED')+' · '+esc(r.clock||'Live'):'⏳ Kicked off',lose:'😬 LOSING · '+esc(r.clock||'Live'),wait:'⏳ '+fmtKo(g)}[s];
+  return `<div class="need ${s==='lose'?'bad':s}">${chip(t)}<div><b>${TEAMS[t][1]} ${TEAMS[t][0]}</b><small>${t===g.away?'at':'vs'} ${TEAMS[o][0]}${g.tag?' · '+esc(g.tag):''}${extra?' · '+extra:''}</small><br><span class="pill ${s==='lose'?'lose':s}">${pill}</span></div><div class="sc2">${sc}</div></div>`}
+function renderPath(){const el=document.getElementById('v-path');if(!el)return;
+  const hm=location.hash.match(/^#path-(.+)$/);if(!hm)return;const p=PLAYERS.find(x=>slug(x.name)===hm[1]);
+  if(!p){el.innerHTML='<div class="ph dead"><h1>Player not found</h1></div><a class="backlink" href="#">← Back</a>';return}
+  const R0=computePath(p.name);const done=GAMES.every(g=>stateOf(g.id)==='final');
+  const C=compute();const isWin=done&&C.winners.some(w=>w.name===p.name);const dead=R0.alive===0&&!isWin;
+  const pct=R0.prob*100;const pctTxt=dead?'0%':pct<1?'<1%':Math.round(pct)+'%';
+  const must=R0.games.filter(x=>x.must),rest=R0.games.filter(x=>!x.must).sort((a,b)=>b.share-a.share);
+  const mustOk=must.filter(x=>needState(x.id,x.t)==='ok').length;
+  let h=`<div class="ph ${dead?'dead':isWin?'won':''}"><div class="k">🔮 Path to victory · ${esc(p.name)}</div><h1>${isWin?esc(p.name)+' WINS! 🏆':dead?'Path closed 💀':'Still alive 🔥'}</h1>
+    <div class="st">${dead?'No combination of remaining results gets there.':isWin?'Every domino fell.':`${R0.wins} win${R0.wins===1?'':'s'} so far · <b>${pctTxt}</b> chance to win · ${R0.alive.toLocaleString()} of ${R0.total.toLocaleString()} outcomes work`}</div>
+    ${must.length?`<div class="meter">${must.map(x=>{const s=needState(x.id,x.t);return `<i class="${s==='ok'?'ok':s==='bad'?'bad':s==='go'?'go':''}"></i>`}).join('')}</div>`:''}</div>`;
+  if(!dead&&!isWin){
+    if(must.length)h+=`<div class="sec"><h2>Must win — all of these</h2><span>${must.length} game${must.length>1?'s':''}</span></div>`+must.map(x=>gameCard(x.id,x.t)).join('');
+    else h+=`<div class="banner info"><span class="big">🧘</span><div>No single game is a must-win yet. Plenty of ways to get there.</div></div>`;
+    const helps=rest.filter(x=>x.share>=0.55);
+    if(helps.length)h+=`<div class="sec"><h2>Root for these</h2><span>help a lot</span></div>`+helps.map(x=>gameCard(x.id,x.t,`in ${Math.round(x.share*100)}% of her wins`.replace('her',p.name+"'s"))).join('');
+    const meh=rest.filter(x=>x.share<0.55);
+    if(meh.length)h+=`<div class="sec"><h2>Less important</h2><span>either way works</span></div><div class="fineprint" style="margin-bottom:12px">${meh.map(x=>`${esc(G[x.id].away)} @ ${esc(G[x.id].home)} (her pick: ${x.t})`.replace('her',p.name+"'s")).join(' · ')}</div>`;
+    const tg=G[TBG],rt=R(TBG),stt=stateOf(TBG),tot=num(rt.as)+num(rt.hs);
+    const lo=Math.max(10,(R0.tWin[0]??p.tb)-6),hi=Math.min(100,(R0.tWin[R0.tWin.length-1]??p.tb)+6);
+    let cells='';if(hi-lo<=60)for(let T=lo;T<=hi;T++)cells+=`<span class="${R0.tWin.includes(T)?'y':R0.tSplit.includes(T)?'s':''} ${stt!=='pre'&&T===tot?'now':''}">${T}</span>`;
+    h+=`<div class="mnf"><h3>🎯 Tiebreaker · ${tg.away} @ ${tg.home} total points</h3><div class="big">${stt==='pre'?'—':tot+' pts'}</div><small style="color:var(--mute)">${esc(p.name)} guessed ${p.tb} · ${R0.tWin.length?'wins ties at '+ranges(R0.tWin):R0.tSplit.length?'best case in a tie is a split':'needs to win outright'}${R0.tSplit.length?' · splits at '+ranges(R0.tSplit):''}</small><div class="rng">${cells}</div></div>`}
+  h+=`<div class="sec"><h2>Pick someone else</h2></div><div class="fineprint">${PLAYERS.map(x=>`<a href="#path-${slug(x.name)}" style="color:${x.name===p.name?'var(--lime)':'var(--sky)'};font-weight:700;margin-right:10px">${esc(x.name)}</a>`).join(' ')}</div>`;
+  h+=`<a class="backlink" href="#">← Back to the full board</a>`;
+  el.innerHTML=h}
+function applyHash(){const on=/^#path-/.test(location.hash);document.body.classList.toggle('focus',on);if(on){renderPath();window.scrollTo(0,0)}}
+window.addEventListener('hashchange',applyHash);
 
 /* tabs */
 document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===t));document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+t.dataset.v))});
@@ -569,6 +643,8 @@ function confetti(){const cv=$('#confetti'),x=cv.getContext('2d');cv.width=inner
   const cols=['#c6ff3d','#4dd2ff','#ff4d7d','#ffd23f','#ffffff'];const ps=Array.from({length:160},()=>({x:innerWidth/2,y:innerHeight*.35,vx:(Math.random()-.5)*16,vy:Math.random()*-14-4,s:Math.random()*8+4,c:cols[Math.random()*5|0],r:Math.random()*6,vr:(Math.random()-.5)*.4}));
   let f=0;(function loop(){x.clearRect(0,0,cv.width,cv.height);ps.forEach(p=>{p.vy+=.45;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);x.restore()});if(++f<150)requestAnimationFrame(loop);else x.clearRect(0,0,cv.width,cv.height)})()}
 
+/* static pregame lines (ESPN feed overrides when reachable) */
+try{for(const id in STATIC_ODDS){const g=G[id];if(g){const ph=probFromOdds({details:STATIC_ODDS[id]},g);ODDS[id]={details:STATIC_ODDS[id],ph}}}}catch(e){}
 /* ESPN live feed */
 const ESPN_URL='https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?seasontype=2&week=13&dates=2026';
 async function pollEspn(){let next=60000;
@@ -583,7 +659,7 @@ async function pollEspn(){let next=60000;
       out[g.id]={as:side.away.score,hs:side.home.score,status:state==='post'?'final':'live',clock:state==='post'?'':(ty.shortDetail||''),
         poss:si.possession?ids[String(si.possession)]||null:null,rz:!!si.isRedZone,dd:si.downDistanceText||si.shortDownDistanceText||'',
         last:lp.text||'',wp:lp.probability&&lp.probability.homeWinPercentage!=null?Number(lp.probability.homeWinPercentage):null}}
-    ESPN=out;ODDS=odds;espnOk=Date.now();espnFails=0;
+    ESPN=out;for(const k in odds)if(odds[k].details)ODDS[k]=odds[k];espnOk=Date.now();espnFails=0;
     if(Object.values(out).some(r=>r.status==='live'))next=20000;
     if(!document.body.classList.contains('commish'))renderAll();
   }catch(e){espnFails++;next=espnOk?30000:300000;if(espnOk)setSync('warn','ESPN feed hiccup — retrying…')}
@@ -592,7 +668,6 @@ function espnTick(){if(!espnOk)return;const s=Math.round((Date.now()-espnOk)/100
 
 /* boot */
 try{const s=localStorage.getItem(LSK);if(s)LOCAL=JSON.parse(s)||{}}catch(e){}
-document.getElementById('potAmt').textContent='$'+POT;document.getElementById('heroSub').textContent=`${NP} player${NP===1?'':'s'} so far · ${NG} games · $20 buy-in 🏈`;
 renderAll();applyHash();setInterval(()=>{tickNext();espnTick()},1000);pollEspn();
 setInterval(()=>{if(!document.body.classList.contains('commish'))renderAll()},60000);
 (async()=>{
