@@ -2,16 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Pick'em HQ</title>
-<meta name="apple-mobile-web-app-title" content="Pick'em HQ">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="theme-color" content="#0b1020">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="icon" type="image/png" href="favicon.png">
-<link rel="manifest" href="manifest.webmanifest">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pick'em HQ — Week 14</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -28,7 +20,7 @@ body{min-height:100vh;background:
   radial-gradient(800px 500px at 110% 0%,rgba(255,77,125,.16),transparent 60%),
   repeating-linear-gradient(0deg,transparent 0 58px,rgba(255,255,255,.025) 58px 60px),
   var(--bg);}
-.wrap{max-width:760px;margin:0 auto;padding:calc(18px + env(safe-area-inset-top)) calc(14px + env(safe-area-inset-right)) calc(90px + env(safe-area-inset-bottom)) calc(14px + env(safe-area-inset-left))}
+.wrap{max-width:760px;margin:0 auto;padding:18px 14px 90px}
 button{font-family:inherit;cursor:pointer;border:0;color:inherit;background:none}
 /* hero */
 .hero{position:relative;border-radius:26px;padding:22px 20px 18px;overflow:hidden;
@@ -250,7 +242,7 @@ th:first-child{z-index:4}
   <header class="hero">
     <div class="pot"><b>$360</b><small>Winner takes all</small></div>
     <div class="kicker"><i class="dot"></i> Live Pick'em</div>
-    <h1>WEEK <span>13</span><br>DECEMBER DASH</h1>
+    <h1>WEEK <span>14</span><br>DECEMBER DASH</h1>
     <div class="sub">20 players · 14 games · last week: 👑 Patty (13 wins)</div>
     <div class="stats">
       <div class="stat"><b id="sFinal">0/14</b><small>Games final</small></div>
@@ -305,46 +297,45 @@ GB:['Packers','Green Bay','#203731','#FFB612'],LAR:['Rams','Los Angeles','#00359
 SEA:['Seahawks','Seattle','#002244','#69BE28'],NE:['Patriots','New England','#002244','#C60C30'],
 CLE:['Browns','Cleveland','#311D00','#FF3C00'],ATL:['Falcons','Atlanta','#A71930','#000000']};
 const GAMES=[
-{id:'g1',away:'KC',home:'LAR',ko:'2026-12-03T17:15:00-08:00',tv:'Prime Video',tag:'TNF'},
-{id:'g2',away:'DET',home:'ATL',ko:'2026-12-06T10:00:00-08:00',tv:'FOX'},
-{id:'g3',away:'JAX',home:'CHI',ko:'2026-12-06T10:00:00-08:00',tv:'CBS'},
-{id:'g4',away:'CIN',home:'CLE',ko:'2026-12-06T10:00:00-08:00',tv:'CBS'},
-{id:'g5',away:'WAS',home:'TEN',ko:'2026-12-06T10:00:00-08:00',tv:'FOX'},
-{id:'g6',away:'GB',home:'NO',ko:'2026-12-06T10:00:00-08:00',tv:'FOX'},
-{id:'g7',away:'SF',home:'NYG',ko:'2026-12-06T10:00:00-08:00',tv:'FOX'},
-{id:'g8',away:'LAC',home:'TB',ko:'2026-12-06T10:00:00-08:00',tv:'CBS'},
-{id:'g9',away:'MIA',home:'DEN',ko:'2026-12-06T13:05:00-08:00',tv:'CBS'},
-{id:'g10',away:'PHI',home:'ARI',ko:'2026-12-06T13:05:00-08:00',tv:'CBS'},
-{id:'g11',away:'BUF',home:'NE',ko:'2026-12-06T13:25:00-08:00',tv:'FOX'},
-{id:'g12',away:'CAR',home:'MIN',ko:'2026-12-06T13:25:00-08:00',tv:'FOX'},
-{id:'g13',away:'HOU',home:'PIT',ko:'2026-12-06T17:20:00-08:00',tv:'NBC',tag:'SNF'},
-{id:'g14',away:'DAL',home:'SEA',ko:'2026-12-07T17:15:00-08:00',tv:'ESPN',tag:'MNF · Tiebreaker'}];
-const SHEET=['g1','g2','g3','g4','g5','g6','g7','g8','g9','g10','g12','g11','g13','g14'];
-const STATIC_ODDS={g1:'KC -2.5',g2:'DET -5.5',g3:'CHI -3',g4:'CIN -7',g5:'WAS -4.5',g6:'GB -6',g7:'SF -6.5',g8:'TB -6.5',g9:'DEN -16.5',g10:'PHI -4.5',g11:'BUF -9.5',g12:'MIN -7',g13:'HOU -2.5',g14:'SEA -6.5'};
-const RAW=`Nick|KC DET CHI CIN WAS GB SF TB DEN PHI MIN BUF PIT DAL|50
-AM|LAR DET JAX CIN TEN GB NYG LAC DEN ARI CAR BUF HOU DAL|52
-Mom|LAR DET CHI CLE WAS NO SF LAC DEN PHI MIN BUF PIT DAL|53
-Frank|KC DET CHI CLE WAS GB NYG TB DEN PHI CAR BUF PIT DAL|48
-T|LAR ATL CHI CIN TEN GB NYG TB DEN PHI MIN BUF HOU DAL|36
-JM|KC ATL JAX CIN TEN NO SF LAC DEN PHI CAR BUF HOU SEA|44
-Darin|LAR DET CHI CIN WAS GB SF TB DEN PHI MIN BUF PIT SEA|46
-Mark|LAR DET CHI CIN WAS GB SF TB DEN PHI MIN BUF PIT SEA|52
-Mario|KC ATL CHI CIN WAS GB SF LAC DEN PHI MIN BUF HOU SEA|55
-Piggy|LAR DET CHI CIN WAS GB SF TB DEN PHI MIN BUF PIT SEA|52
-Mal|KC DET CHI CIN WAS GB NYG TB DEN PHI MIN BUF PIT SEA|42
-HK|KC DET CHI CIN WAS GB NYG TB DEN ARI MIN BUF PIT DAL|57
-Mike|KC DET CHI CIN WAS GB SF TB DEN PHI MIN BUF HOU SEA|42
-Primo|KC DET CHI CIN WAS GB SF TB DEN PHI MIN BUF PIT SEA|38
-Cece|KC DET JAX CIN TEN GB SF LAC DEN ARI CAR NE HOU DAL|46
-Adam|LAR DET CHI CLE WAS NO SF TB MIA PHI CAR NE HOU DAL|46
-Alex|KC DET CHI CIN WAS GB SF TB DEN ARI MIN BUF PIT DAL|52
-GottaB|KC DET CHI CIN WAS GB SF TB DEN PHI MIN BUF HOU SEA|51
-Vic|KC DET CHI CIN WAS GB SF LAC DEN PHI MIN BUF HOU SEA|32
-Susie|KC DET CHI CIN WAS GB SF LAC DEN PHI CAR BUF PIT SEA|47`;
+{id:'g1',away:'MIN',home:'NE',ko:'2026-12-10T17:15:00-08:00',tv:'Prime Video',tag:'TNF'},
+{id:'g2',away:'ATL',home:'CLE',ko:'2026-12-13T10:00:00-08:00',tv:'CBS'},
+{id:'g3',away:'TEN',home:'DET',ko:'2026-12-13T10:00:00-08:00',tv:'FOX'},
+{id:'g4',away:'CHI',home:'MIA',ko:'2026-12-13T10:00:00-08:00',tv:''},
+{id:'g5',away:'NYJ',home:'DEN',ko:'2026-12-13T10:00:00-08:00',tv:''},
+{id:'g6',away:'IND',home:'PHI',ko:'2026-12-13T10:00:00-08:00',tv:''},
+{id:'g7',away:'HOU',home:'WAS',ko:'2026-12-13T10:00:00-08:00',tv:''},
+{id:'g8',away:'NO',home:'CAR',ko:'2026-12-13T10:00:00-08:00',tv:''},
+{id:'g9',away:'BAL',home:'TB',ko:'2026-12-13T13:05:00-08:00',tv:''},
+{id:'g10',away:'LV',home:'LAC',ko:'2026-12-13T13:05:00-08:00',tv:''},
+{id:'g11',away:'KC',home:'CIN',ko:'2026-12-13T13:25:00-08:00',tv:'FOX'},
+{id:'g12',away:'LAR',home:'SF',ko:'2026-12-13T13:25:00-08:00',tv:'FOX'},
+{id:'g13',away:'NYG',home:'SEA',ko:'2026-12-13T13:25:00-08:00',tv:'FOX'},
+{id:'g14',away:'BUF',home:'GB',ko:'2026-12-13T17:20:00-08:00',tv:'NBC',tag:'SNF'},
+{id:'g15',away:'PIT',home:'JAX',ko:'2026-12-14T17:15:00-08:00',tv:'ESPN',tag:'MNF · Tiebreaker'}];
+const SHEET=['g1','g2','g3','g4','g5','g6','g7','g8','g9','g10','g11','g12','g13','g14','g15'];
+const STATIC_ODDS={};
+const RAW=`Nick|MIN CLE DET CHI DEN PHI HOU CAR BAL LV KC SF SEA BUF JAX|39
+AM|NE ATL TEN CHI NYJ IND WAS CAR TB LAC CIN LAR NYG GB PIT|40
+Mom|MIN CLE DET CHI DEN PHI HOU CAR BAL LV KC SF SEA BUF JAX|30
+Frank|MIN CLE DET CHI NYJ PHI HOU CAR BAL LV CIN SF NYG BUF PIT|42
+T|MIN CLE DET CHI DEN PHI WAS CAR BAL LV CIN LAR SEA BUF JAX|43
+Patty|NE CLE DET CHI DEN PHI WAS CAR TB LV KC SF NYG BUF JAX|42
+Darin|MIN CLE DET CHI DEN IND WAS CAR BAL LV KC LAR SEA BUF JAX|46
+Mark|MIN CLE DET CHI NYJ IND HOU CAR TB LV CIN SF SEA BUF PIT|34
+Piggy|MIN CLE DET CHI DEN PHI WAS CAR TB LV KC SF SEA BUF JAX|42
+Alex|MIN CLE DET CHI DEN PHI HOU CAR TB LAC KC LAR SEA BUF JAX|44
+Dave|MIN CLE DET CHI DEN PHI WAS CAR BAL LV CIN SF NYG GB JAX|34
+HK|NE CLE DET CHI DEN PHI HOU NO TB LV KC SF SEA BUF PIT|40
+Hazel|NE ATL DET CHI DEN PHI HOU CAR BAL LV KC LAR NYG BUF JAX|47
+Primo|MIN CLE DET CHI DEN PHI WAS CAR TB LV CIN SF SEA BUF JAX|42
+Cece|MIN ATL TEN MIA DEN IND HOU NO TB LV KC SF NYG BUF PIT|36
+Adam|NE CLE TEN CHI DEN PHI WAS CAR TB LAC KC SF SEA GB PIT|45
+Ivan|MIN ATL DET CHI DEN IND WAS CAR BAL LV KC SF SEA BUF JAX|39
+Vic|MIN CLE DET CHI DEN PHI HOU CAR BAL LV KC SF SEA BUF JAX|39`;
 const PAL=['#c6ff3d','#4dd2ff','#ff4d7d','#ffd23f','#b28dff','#2fe39a','#ff9f43','#7cf3ff','#ff7ad9','#a0ff9e'];
 const PLAYERS=RAW.trim().split('\n').map((l,i)=>{const[name,p,tb]=l.split('|');const a=p.split(' ');const picks={};SHEET.forEach((g,j)=>picks[g]=a[j]);return{name,picks,tb:+tb,color:PAL[i%PAL.length]}});
 const G=Object.fromEntries(GAMES.map(g=>[g.id,g]));
-const POT=360,NP=PLAYERS.length,NG=GAMES.length,TBG=GAMES[GAMES.length-1].id,COLL='w13games',LSK='pickem13';
+const POT=325,NP=PLAYERS.length,NG=GAMES.length,TBG=GAMES[GAMES.length-1].id,COLL='w14games',LSK='pickem14';
 
 let RESULTS={}; let ESPN={}, ODDS={}, LOCAL={}; let espnOk=0, espnFails=0; let db=null; let prevScores=null; let SIM={}; let prevFinal=null; let editing={};
 const $=s=>document.querySelector(s);
@@ -646,7 +637,7 @@ function confetti(){const cv=$('#confetti'),x=cv.getContext('2d');cv.width=inner
 /* static pregame lines (ESPN feed overrides when reachable) */
 try{for(const id in STATIC_ODDS){const g=G[id];if(g){const ph=probFromOdds({details:STATIC_ODDS[id]},g);ODDS[id]={details:STATIC_ODDS[id],ph}}}}catch(e){}
 /* ESPN live feed */
-const ESPN_URL='https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?seasontype=2&week=13&dates=2026';
+const ESPN_URL='https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?seasontype=2&week=14&dates=2026';
 async function pollEspn(){let next=60000;
   try{const res=await fetch(ESPN_URL+'&_='+Date.now(),{cache:'no-store'});if(!res.ok)throw new Error(res.status);const j=await res.json();
     const out={},odds={};
