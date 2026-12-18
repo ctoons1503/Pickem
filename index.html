@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Pick'em HQ — Week 14</title>
+<title>Pick'em HQ — Week 15</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -240,14 +240,14 @@ th:first-child{z-index:4}
 <canvas id="confetti"></canvas>
 <div class="wrap">
   <header class="hero">
-    <div class="pot"><b>$360</b><small>Winner takes all</small></div>
+    <div class="pot"><b>$300</b><small>Winner takes all</small></div>
     <div class="kicker"><i class="dot"></i> Live Pick'em</div>
-    <h1>WEEK <span>14</span><br>DECEMBER DASH</h1>
-    <div class="sub">20 players · 14 games · last week: 👑 Patty (13 wins)</div>
+    <h1>WEEK <span>15</span><br>HOLIDAY HUSTLE</h1>
+    <div class="sub">16 players · 16 games · last week: 👑 Primo (14 wins)</div>
     <div class="stats">
-      <div class="stat"><b id="sFinal">0/14</b><small>Games final</small></div>
+      <div class="stat"><b id="sFinal">0/16</b><small>Games final</small></div>
       <div class="stat"><b id="sLive">0</b><small>Live now</small></div>
-      <div class="stat"><b id="sAlive">20</b><small>Still alive</small></div>
+      <div class="stat"><b id="sAlive">16</b><small>Still alive</small></div>
     </div>
     <div class="next" id="next"></div>
   </header>
@@ -297,45 +297,44 @@ GB:['Packers','Green Bay','#203731','#FFB612'],LAR:['Rams','Los Angeles','#00359
 SEA:['Seahawks','Seattle','#002244','#69BE28'],NE:['Patriots','New England','#002244','#C60C30'],
 CLE:['Browns','Cleveland','#311D00','#FF3C00'],ATL:['Falcons','Atlanta','#A71930','#000000']};
 const GAMES=[
-{id:'g1',away:'MIN',home:'NE',ko:'2026-12-10T17:15:00-08:00',tv:'Prime Video',tag:'TNF'},
-{id:'g2',away:'ATL',home:'CLE',ko:'2026-12-13T10:00:00-08:00',tv:'CBS'},
-{id:'g3',away:'TEN',home:'DET',ko:'2026-12-13T10:00:00-08:00',tv:'FOX'},
-{id:'g4',away:'CHI',home:'MIA',ko:'2026-12-13T10:00:00-08:00',tv:'CBS'},
-{id:'g5',away:'DEN',home:'NYJ',ko:'2026-12-13T10:00:00-08:00',tv:'CBS'},
-{id:'g6',away:'IND',home:'PHI',ko:'2026-12-13T10:00:00-08:00',tv:'FOX'},
-{id:'g7',away:'HOU',home:'WAS',ko:'2026-12-13T10:00:00-08:00',tv:'CBS'},
-{id:'g8',away:'NO',home:'CAR',ko:'2026-12-13T10:00:00-08:00',tv:'CBS'},
-{id:'g9',away:'TB',home:'BAL',ko:'2026-12-13T10:00:00-08:00',tv:'FOX'},
-{id:'g10',away:'LAC',home:'LV',ko:'2026-12-13T13:05:00-08:00',tv:'CBS'},
-{id:'g11',away:'KC',home:'CIN',ko:'2026-12-13T10:00:00-08:00',tv:'FOX'},
-{id:'g12',away:'LAR',home:'SF',ko:'2026-12-13T13:25:00-08:00',tv:'FOX'},
-{id:'g13',away:'NYG',home:'SEA',ko:'2026-12-13T13:25:00-08:00',tv:'FOX'},
-{id:'g14',away:'BUF',home:'GB',ko:'2026-12-13T17:20:00-08:00',tv:'NBC',tag:'SNF'},
-{id:'g15',away:'PIT',home:'JAX',ko:'2026-12-14T17:15:00-08:00',tv:'ESPN',tag:'MNF · Tiebreaker'}];
-const SHEET=['g1','g2','g3','g4','g5','g6','g7','g8','g9','g10','g11','g12','g13','g14','g15'];
+{id:'g1',away:'SF',home:'LAC',ko:'2026-12-17T17:15:00-08:00',tv:'Prime Video',tag:'TNF'},
+{id:'g2',away:'SEA',home:'PHI',ko:'2026-12-19T14:00:00-08:00',tv:'FOX',tag:'SAT'},
+{id:'g3',away:'CHI',home:'BUF',ko:'2026-12-19T17:20:00-08:00',tv:'CBS',tag:'SAT'},
+{id:'g4',away:'MIA',home:'GB',ko:'2026-12-20T10:00:00-08:00',tv:'FOX'},
+{id:'g5',away:'IND',home:'TEN',ko:'2026-12-20T10:00:00-08:00',tv:'CBS'},
+{id:'g6',away:'CLE',home:'NYG',ko:'2026-12-20T10:00:00-08:00',tv:'CBS'},
+{id:'g7',away:'BAL',home:'PIT',ko:'2026-12-20T10:00:00-08:00',tv:'CBS'},
+{id:'g8',away:'NO',home:'TB',ko:'2026-12-20T10:00:00-08:00',tv:'FOX'},
+{id:'g9',away:'ATL',home:'WAS',ko:'2026-12-20T10:00:00-08:00',tv:'FOX'},
+{id:'g10',away:'CIN',home:'CAR',ko:'2026-12-20T10:00:00-08:00',tv:'FOX'},
+{id:'g11',away:'JAX',home:'HOU',ko:'2026-12-20T10:00:00-08:00',tv:'CBS'},
+{id:'g12',away:'NYJ',home:'ARI',ko:'2026-12-20T13:05:00-08:00',tv:'FOX'},
+{id:'g13',away:'DEN',home:'LV',ko:'2026-12-20T13:25:00-08:00',tv:'CBS'},
+{id:'g14',away:'DAL',home:'LAR',ko:'2026-12-20T13:25:00-08:00',tv:'CBS'},
+{id:'g15',away:'DET',home:'MIN',ko:'2026-12-20T17:20:00-08:00',tv:'NBC',tag:'SNF'},
+{id:'g16',away:'NE',home:'KC',ko:'2026-12-21T17:15:00-08:00',tv:'ESPN/ABC',tag:'MNF · Tiebreaker'}];
+const SHEET=['g1','g2','g3','g4','g5','g6','g7','g8','g9','g10','g11','g12','g13','g14','g15','g16'];
 const STATIC_ODDS={};
-const RAW=`Nick|MIN CLE DET CHI DEN PHI HOU CAR BAL LV KC SF SEA BUF JAX|39
-AM|NE ATL TEN CHI NYJ IND WAS CAR TB LAC CIN LAR NYG GB PIT|40
-Mom|MIN CLE DET CHI DEN PHI HOU CAR BAL LV KC SF SEA BUF JAX|30
-Frank|MIN CLE DET CHI NYJ PHI HOU CAR BAL LV CIN SF NYG BUF PIT|42
-T|MIN CLE DET CHI DEN PHI WAS CAR BAL LV CIN LAR SEA BUF JAX|43
-Patty|NE CLE DET CHI DEN PHI WAS CAR TB LV KC SF NYG BUF JAX|42
-Darin|MIN CLE DET CHI DEN IND WAS CAR BAL LV KC LAR SEA BUF JAX|46
-Mark|MIN CLE DET CHI NYJ IND HOU CAR TB LV CIN SF SEA BUF PIT|34
-Piggy|MIN CLE DET CHI DEN PHI WAS CAR TB LV KC SF SEA BUF JAX|42
-Alex|MIN CLE DET CHI DEN PHI HOU CAR TB LAC KC LAR SEA BUF JAX|44
-Dave|MIN CLE DET CHI DEN PHI WAS CAR BAL LV CIN SF NYG GB JAX|34
-HK|NE CLE DET CHI DEN PHI HOU NO TB LV KC SF SEA BUF PIT|40
-Hazel|NE ATL DET CHI DEN PHI HOU CAR BAL LV KC LAR NYG BUF JAX|47
-Primo|MIN CLE DET CHI DEN PHI WAS CAR TB LV CIN SF SEA BUF JAX|42
-Cece|MIN ATL TEN MIA DEN IND HOU NO TB LV KC SF NYG BUF PIT|36
-Adam|NE CLE TEN CHI DEN PHI WAS CAR TB LAC KC SF SEA GB PIT|45
-Ivan|MIN ATL DET CHI DEN IND WAS CAR BAL LV KC SF SEA BUF JAX|39
-Vic|MIN CLE DET CHI DEN PHI HOU CAR BAL LV KC SF SEA BUF JAX|39`;
+const RAW=`Nick|SF SEA CHI GB TEN CLE PIT TB WAS CAR HOU ARI LV DAL DET NE|40
+Mom|SF SEA BUF GB IND NYG PIT TB WAS CIN HOU NYJ DEN LAR MIN KC|44
+Frank|SF SEA CHI GB TEN NYG PIT NO WAS CIN HOU NYJ DEN LAR MIN KC|47
+Juan|SF SEA BUF GB IND CLE PIT NO ATL CAR HOU NYJ DEN DAL DET KC|54
+Mario|SF SEA BUF GB IND CLE PIT TB WAS CIN JAX ARI DEN LAR MIN KC|55
+Darin|SF SEA BUF GB TEN CLE PIT TB WAS CAR JAX NYJ DEN LAR MIN KC|45
+Mark|SF SEA CHI GB TEN NYG PIT TB WAS CIN JAX ARI DEN DAL MIN KC|42
+Piggy|SF SEA BUF GB IND NYG PIT TB WAS CIN HOU NYJ DEN LAR MIN KC|37
+HK|SF SEA BUF GB IND CLE PIT TB WAS CIN JAX NYJ DEN LAR MIN KC|42
+Pablo|SF SEA BUF GB TEN CLE PIT NO WAS CIN JAX NYJ DEN LAR MIN KC|33
+Gotta B|SF SEA CHI GB IND CLE PIT TB WAS CIN JAX NYJ DEN LAR MIN KC|38
+Maria|SF SEA CHI GB TEN CLE PIT TB ATL CIN HOU ARI LV LAR DET KC|29
+Primo|SF SEA BUF GB TEN NYG PIT TB WAS CIN JAX ARI DEN DAL MIN KC|49
+Cece|SF SEA BUF MIA IND NYG BAL NO WAS CAR JAX ARI DEN DAL DET NE|41
+Ivan|SF SEA BUF GB IND NYG PIT TB ATL CAR HOU ARI DEN DAL MIN NE|38
+Vic|SF SEA BUF GB TEN CLE PIT NO WAS CIN JAX NYJ DEN DAL DET KC|19`;
 const PAL=['#c6ff3d','#4dd2ff','#ff4d7d','#ffd23f','#b28dff','#2fe39a','#ff9f43','#7cf3ff','#ff7ad9','#a0ff9e'];
 const PLAYERS=RAW.trim().split('\n').map((l,i)=>{const[name,p,tb]=l.split('|');const a=p.split(' ');const picks={};SHEET.forEach((g,j)=>picks[g]=a[j]);return{name,picks,tb:+tb,color:PAL[i%PAL.length]}});
 const G=Object.fromEntries(GAMES.map(g=>[g.id,g]));
-const POT=325,NP=PLAYERS.length,NG=GAMES.length,TBG=GAMES[GAMES.length-1].id,COLL='w14games',LSK='pickem14';
+const POT=300,NP=PLAYERS.length,NG=GAMES.length,TBG=GAMES[GAMES.length-1].id,COLL='w15games',LSK='pickem15';
 
 let RESULTS={}; let ESPN={}, ODDS={}, LOCAL={}; let espnOk=0, espnFails=0; let db=null; let prevScores=null; let SIM={}; let prevFinal=null; let editing={};
 const $=s=>document.querySelector(s);
@@ -637,7 +636,7 @@ function confetti(){const cv=$('#confetti'),x=cv.getContext('2d');cv.width=inner
 /* static pregame lines (ESPN feed overrides when reachable) */
 try{for(const id in STATIC_ODDS){const g=G[id];if(g){const ph=probFromOdds({details:STATIC_ODDS[id]},g);ODDS[id]={details:STATIC_ODDS[id],ph}}}}catch(e){}
 /* ESPN live feed */
-const ESPN_URL='https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?seasontype=2&week=14&dates=2026';
+const ESPN_URL='https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?seasontype=2&week=15&dates=2026';
 async function pollEspn(){let next=60000;
   try{const res=await fetch(ESPN_URL+'&_='+Date.now(),{cache:'no-store'});if(!res.ok)throw new Error(res.status);const j=await res.json();
     const out={},odds={};
